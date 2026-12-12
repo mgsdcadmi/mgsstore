@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MGSDC Portal">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MGSDC Maintenance Portal</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0f172a;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="mgsdcFrame" allow="camera *; microphone *; geolocation *; clipboard-read *; clipboard-write *" allowfullscreen></iframe>
+  <script>
+    (function() {
+      const BASE_URL = "https://script.google.com/macros/s/AKfycbzjpVRfK5eTpUTa72K-yeV75nE2jRBWk2PLhn6c2KWFZmEDvjYOkgY5LKajl8wwseni/exec";
+      const params = new URLSearchParams(window.location.search || "");
+      const role = (params.get("role") || "store").toLowerCase();
+
+      if (!params.get("role")) {
+        params.set("role", "store");
+      }
+      const qs = params.toString();
+      const frame = document.getElementById("mgsdcFrame");
+      frame.src = BASE_URL + (qs ? ("?" + qs) : "");
+
+      if (role === "admin") document.title = "MGSDC Admin";
+      else if (role === "store") document.title = "MGSDC Store";
+      else if (role === "assign") document.title = "MGSDC Assign";
+      else document.title = "MGSDC Worker";
+    })();
+  </script>
+</body>
+</html>
